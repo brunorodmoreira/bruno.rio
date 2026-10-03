@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "bruno-rio",
+  "compatibility_date": "2026-10-03",
+  // Static site: no Worker script, Cloudflare serves ./dist directly.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Needs the bruno.rio zone on the same Cloudflare account.
+  "routes": [{ "pattern": "bruno.rio", "custom_domain": true }]
+}

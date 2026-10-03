@@ -1,0 +1,640 @@
+:root {
+  --paper: #fafaf8;
+  --ink: #0e0e0e;
+  --muted: #55554f;
+  --muted-body: #3a3a36;
+  --blue: #2f2fe4;
+  --ollie-navy: #080331;
+  --ollie-lilac: #bfc9ff;
+  --gutter: clamp(20px, 4vw, 48px);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Archivo', 'Helvetica Neue', Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.86em;
+}
+
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding-block: 20px;
+}
+
+.wordmark {
+  font-size: 20px;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
+}
+
+.header-end {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.nav a {
+  padding: 12px 0;
+}
+
+.lang-switch {
+  display: flex;
+}
+
+.lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.lang + .lang {
+  margin-left: -2px;
+}
+
+.lang[aria-current='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Hero */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding-block: 56px 72px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(52px, 12vw, 180px);
+  line-height: 0.86;
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+}
+
+.hero h1 span {
+  display: block;
+  animation: stretch-in 1.2s var(--ease-out) both;
+}
+
+.hero h1 span + span {
+  animation-delay: 0.14s;
+}
+
+.hero-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+}
+
+.tagline {
+  margin: 0;
+  max-width: 560px;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.coords {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* Calçadão wave bands */
+
+.band {
+  height: 180px;
+  overflow: hidden;
+}
+
+.band--short {
+  height: 120px;
+}
+
+.band__track {
+  width: calc(100% + 200px);
+  height: 100%;
+  animation: drift-left 18s linear infinite;
+}
+
+.band--short .band__track {
+  animation-name: drift-right;
+}
+
+.band svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Sections */
+
+.section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 64px;
+  padding-block: 80px;
+}
+
+.section--ruled {
+  border-top: 3px solid var(--ink);
+}
+
+.label {
+  flex: 0 0 220px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.label span + span {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.content {
+  flex: 1 1 560px;
+  min-width: 0;
+}
+
+/* About */
+
+#sobre {
+  row-gap: 32px;
+}
+
+.about-aside {
+  flex: 0 0 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.about-aside .label {
+  flex: none;
+}
+
+.portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: grayscale(1) contrast(1.06);
+}
+
+@media (max-width: 640px) {
+  .about-aside {
+    flex: 1 1 100%;
+  }
+}
+
+.prose {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-size: 21px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.prose p {
+  margin: 0;
+}
+
+.prose .lead {
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+/* Ollie Shop card, in Ollie's own brand */
+
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px 48px;
+  min-height: 300px;
+  padding: clamp(28px, 3vw, 40px);
+  border-radius: 16px;
+  background: var(--ollie-navy);
+  color: #fff;
+  font-family: 'Inter', 'Helvetica Neue', Helvetica, sans-serif;
+}
+
+.card__main {
+  flex: 1 1 320px;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.card__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.card__logo {
+  width: 120px;
+  height: auto;
+}
+
+.card__eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ollie-lilac);
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card__description {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.card__link {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ollie-lilac);
+}
+
+.stats {
+  flex: 0 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px 40px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat__value {
+  font-size: clamp(56px, 7vw, 96px);
+  line-height: 0.9;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.stat__label {
+  max-width: 200px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ollie-lilac);
+}
+
+/* Open source */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.intro {
+  margin: 0;
+  max-width: 640px;
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.prs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.row__name {
+  flex: 0 0 200px;
+  font-size: 22px;
+  font-weight: 800;
+  font-stretch: 115%;
+}
+
+.row__summary {
+  flex: 1 1 360px;
+  min-width: 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.row__date {
+  flex: 0 0 auto;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.more {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted-body);
+}
+
+/* Contact */
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.email {
+  max-width: 100%;
+  font-size: clamp(26px, 4vw, 52px);
+  line-height: 1.05;
+  font-weight: 900;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.social a {
+  padding: 10px 0;
+}
+
+/* Footer */
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-block: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* 404 */
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 56px 96px;
+}
+
+.not-found h1 {
+  margin: 0;
+  font-size: clamp(96px, 20vw, 240px);
+  line-height: 0.86;
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.04em;
+}
+
+.not-found p {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+/* Link hover: the text turns blue from left to right while the straight
+   underline is replaced by a flowing wave. */
+
+.fx {
+  display: inline-block;
+  position: relative;
+  line-height: 1.15;
+}
+
+.fx::before,
+.fx::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  transition: clip-path 0.5s var(--ease-out);
+}
+
+.fx::before {
+  bottom: -3px;
+  height: 2px;
+  background: var(--ink);
+  clip-path: inset(0 0 0 0);
+}
+
+.fx::after {
+  bottom: -5px;
+  height: 6px;
+  background: url('/images/wave-underline.svg') repeat-x 0 0 / 16px 6px;
+  clip-path: inset(0 100% 0 0);
+}
+
+.fx--quiet::before {
+  display: none;
+}
+
+a:hover .fx {
+  color: var(--blue);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .fx {
+    background-image: linear-gradient(90deg, var(--blue) 0 50%, var(--ink) 50% 100%);
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: background-position 0.5s var(--ease-out);
+  }
+}
+
+a:hover .fx,
+a:focus-visible .fx {
+  background-position: 0 0;
+}
+
+a:hover .fx::before,
+a:focus-visible .fx::before {
+  clip-path: inset(0 0 0 100%);
+}
+
+a:hover .fx::after,
+a:focus-visible .fx::after {
+  clip-path: inset(0 0 0 0);
+  animation: wave-flow 1.2s linear infinite;
+}
+
+.nudge {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.row:hover .nudge,
+.card:hover .nudge {
+  transform: translate(3px, -3px);
+}
+
+@keyframes stretch-in {
+  from {
+    font-stretch: 62%;
+    letter-spacing: -0.06em;
+  }
+}
+
+@keyframes drift-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-200px);
+  }
+}
+
+@keyframes drift-right {
+  from {
+    transform: translateX(-200px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes wave-flow {
+  to {
+    background-position: -16px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero h1 span,
+  .band__track,
+  a:hover .fx::after,
+  a:focus-visible .fx::after {
+    animation: none;
+  }
+
+  .fx,
+  .fx::before,
+  .fx::after,
+  .nudge {
+    transition: none;
+  }
+}
