@@ -47,4 +47,4 @@ Put path redirects in `public/_redirects` and response headers in `public/_heade
 
 Cloudflare Workers Builds deploys on every push to `main`. In the Worker's build settings, use `bun run build` as the build command and set the build variable `BUN_VERSION` to `1.4.3`, because the default Bun there is too old for `bun check`.
 
-`wrangler.jsonc` attaches the site to `bruno.rio` as a custom domain, which needs the `bruno.rio` zone in the same Cloudflare account. To deploy from your machine instead, run `bunx wrangler login` once, then `bun run deploy`.
+For now the site deploys to the workers.dev URL. To serve it at `bruno.rio`, add the domain as a zone in the same Cloudflare account, then add `"routes": [{ "pattern": "bruno.rio", "custom_domain": true }]` to `wrangler.jsonc`. To deploy from your machine instead, run `bunx wrangler login` once, then `bun run deploy`.
