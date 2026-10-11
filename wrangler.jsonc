@@ -11,7 +11,9 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/"]
   },
-  // Serves at the workers.dev URL until bruno.rio is a zone in this
-  // Cloudflare account. Then add: "routes": [{ "pattern": "bruno.rio", "custom_domain": true }]
+  // bruno.rio is a zone in this Cloudflare account. www.bruno.rio redirects here through a
+  // Cloudflare Redirect Rule, not through this config.
+  "routes": [{ "pattern": "bruno.rio", "custom_domain": true }],
+  // Keeps the workers.dev URL working too.
   "workers_dev": true
 }
