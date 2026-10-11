@@ -12,17 +12,20 @@ import {
   formatMonth,
   type Lang,
 } from './content'
-import { redirectToPreferredLanguage } from './redirect'
 
-const FONTS =
-  'https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Inter:opsz,wght@14..32,400..700&display=swap'
+const ARCHIVO = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap'
 
-// Inlines a function as a classic script. See the note in redirect.ts.
-const inline = (fn: () => void) => ({ __html: `(${fn})()` })
+// Inter only renders the Ollie card, so ask Google Fonts for just the characters it shows.
+function interFor(lang: Lang) {
+  const { eyebrow, description, stats } = COPY[lang].ollie
+  const text = [eyebrow, eyebrow.toUpperCase(), description, 'ollie.shop', ...stats.flatMap((s) => [s.value, s.label])]
+  const glyphs = [...new Set(text.join(''))].sort().join('')
+  return `https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500..700&text=${encodeURIComponent(glyphs)}&display=swap`
+}
 
 // Paths starting with ./ are relative to src/. Bun's standalone HTML build inlines
-// those files into the page (see build.tsx). Paths starting with / are in public/.
-function Head(props: { title: string; description: string; children?: ReactNode }) {
+// those files into the page (see build.tsx). Files in public/ are linked by full URL.
+function Head(props: { title: string; description: string; fonts: string[]; children?: ReactNode }) {
   return (
     <head>
       <meta charSet="utf-8" />
@@ -30,14 +33,25 @@ function Head(props: { title: string; description: string; children?: ReactNode 
       <title>{props.title}</title>
       <meta name="description" content={props.description} />
       <meta name="theme-color" content="#fafaf8" />
-      <link rel="icon" href="./images/favicon.svg" type="image/svg+xml" />
+      <link rel="icon" href={`${SITE}/favicon.svg`} type="image/svg+xml" />
       {/* iOS fetches /apple-touch-icon.png (in public/) from the site root on its own. */}
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link rel="stylesheet" href={FONTS} />
+      {props.fonts.map((href) => (
+        <link rel="stylesheet" href={href} key={href} />
+      ))}
       {props.children}
       <link rel="stylesheet" href="./styles.css" />
     </head>
+  )
+}
+
+/** The ↗ glyph isn't in Archivo or Inter, so it's drawn instead, and hidden from screen readers. */
+function Arrow() {
+  return (
+    <svg className="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+      <path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
+    </svg>
   )
 }
 
@@ -62,8 +76,7 @@ function WaveBand(props: { id: string; short?: boolean }) {
 function Label(props: { pt: string; en: string }) {
   return (
     <h2 className="label">
-      <span lang="pt-BR">{props.pt}</span>
-      <span lang="en">{props.en}</span>
+      <span lang="pt-BR">{props.pt}</span> <span lang="en">{props.en}</span>
     </h2>
   )
 }
@@ -74,7 +87,7 @@ export function Page({ lang }: { lang: Lang }) {
 
   return (
     <html lang={c.htmlLang}>
-      <Head title={c.title} description={c.description}>
+      <Head title={c.title} description={c.description} fonts={[ARCHIVO, interFor(lang)]}>
         <link rel="canonical" href={SITE + c.path} />
         <link rel="alternate" hrefLang="en" href={SITE + COPY.en.path} />
         <link rel="alternate" hrefLang="pt-BR" href={SITE + COPY.pt.path} />
@@ -87,11 +100,10 @@ export function Page({ lang }: { lang: Lang }) {
         <meta property="og:image" content={`${SITE}/og.png`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="bruno.rio" />
+        <meta property="og:image:alt" content={c.ogImageAlt} />
         <meta property="og:locale" content={c.ogLocale} />
         <meta property="og:locale:alternate" content={COPY[other].ogLocale} />
         <meta name="twitter:card" content="summary_large_image" />
-        {lang === 'en' && <script dangerouslySetInnerHTML={inline(redirectToPreferredLanguage)} />}
       </Head>
       <body>
         <header className="wrap site-header">
@@ -100,37 +112,36 @@ export function Page({ lang }: { lang: Lang }) {
           </a>
           <div className="header-end">
             <nav className="nav" aria-label={c.sectionsLabel}>
-              <a href="#sobre">
+              <a href="#about">
                 <span className="fx">{c.nav.about}</span>
               </a>
-              <a href="#feito">
+              <a href="#building">
                 <span className="fx">{c.nav.building}</span>
               </a>
-              <a href="#upstream">
+              <a href="#open-source">
                 <span className="fx">{c.nav.openSource}</span>
               </a>
-              <a href="#contato">
+              <a href="#contact">
                 <span className="fx">{c.nav.contact}</span>
               </a>
             </nav>
+            {/* worker.ts remembers the choice in a cookie and redirects to the page. */}
             <nav className="lang-switch" aria-label={c.languageLabel}>
               <a
                 className="lang"
-                href={COPY.en.path}
+                href="/?lang=en"
                 hrefLang="en"
                 lang="en"
-                data-set-lang="en"
-                aria-current={lang === 'en' ? 'true' : undefined}
+                aria-current={lang === 'en' ? 'page' : undefined}
               >
                 EN
               </a>
               <a
                 className="lang"
-                href={COPY.pt.path}
+                href="/?lang=pt"
                 hrefLang="pt-BR"
                 lang="pt-BR"
-                data-set-lang="pt"
-                aria-current={lang === 'pt' ? 'true' : undefined}
+                aria-current={lang === 'pt' ? 'page' : undefined}
               >
                 PT
               </a>
@@ -141,21 +152,20 @@ export function Page({ lang }: { lang: Lang }) {
         <main>
           <section className="wrap hero">
             <h1>
-              <span>{c.hero[0]}</span>
-              <span>{c.hero[1]}</span>
+              <span>{c.hero[0]}</span> <span>{c.hero[1]}</span>
             </h1>
             <div className="hero-meta">
               <p className="tagline">{c.tagline}</p>
               <p className="coords">
                 <span>{COORDINATES}</span>
-                <span data-rio-time="" data-label={c.localTime} hidden />
+                <span data-rio-time="" data-label={c.clockLabel} hidden />
               </p>
             </div>
           </section>
 
           <WaveBand id="calcadao-top" />
 
-          <section id="sobre" className="wrap section">
+          <section id="about" className="wrap section">
             <div className="about-aside">
               <Label pt="Sobre" en="About" />
               <img
@@ -164,6 +174,8 @@ export function Page({ lang }: { lang: Lang }) {
                 alt="Bruno Moreira"
                 width="460"
                 height="460"
+                // Without lazy, React adds a <link rel="preload"> for the image, and Bun
+                // inlines that too, embedding the photo twice.
                 loading="lazy"
                 decoding="async"
               />
@@ -176,7 +188,7 @@ export function Page({ lang }: { lang: Lang }) {
             </div>
           </section>
 
-          <section id="feito" className="wrap section section--ruled">
+          <section id="building" className="wrap section section--ruled">
             <Label pt="Construindo" en="Building" />
             <div className="content">
               <a className="card" href={OLLIE}>
@@ -195,7 +207,10 @@ export function Page({ lang }: { lang: Lang }) {
                   <div className="card__body">
                     <p className="card__description">{c.ollie.description}</p>
                     <span className="card__link">
-                      ollie.shop <span className="nudge">↗</span>
+                      ollie.shop{' '}
+                      <span className="nudge">
+                        <Arrow />
+                      </span>
                     </span>
                   </div>
                 </div>
@@ -211,7 +226,7 @@ export function Page({ lang }: { lang: Lang }) {
             </div>
           </section>
 
-          <section id="upstream" className="wrap section section--ruled">
+          <section id="open-source" className="wrap section section--ruled">
             <Label pt="Contribuições" en="Open source" />
             <div className="content stack">
               <p className="intro">{c.upstreamIntro}</p>
@@ -224,7 +239,10 @@ export function Page({ lang }: { lang: Lang }) {
                       </span>
                       <span className="row__summary">{pr.summary[lang]}</span>
                       <span className="row__date">
-                        {formatMonth(pr.month, lang)} <span className="nudge">↗</span>
+                        {formatMonth(pr.month, lang)}{' '}
+                        <span className="nudge">
+                          <Arrow />
+                        </span>
                       </span>
                     </a>
                   </li>
@@ -233,13 +251,15 @@ export function Page({ lang }: { lang: Lang }) {
               <p className="more">
                 {c.upstreamMore[0]}
                 <a href={OPEN_PRS}>
-                  <span className="fx">{c.upstreamMore[1]}</span>
+                  <span className="fx">
+                    {c.upstreamMore[1]} <Arrow />
+                  </span>
                 </a>
               </p>
             </div>
           </section>
 
-          <section id="contato" className="wrap section section--ruled">
+          <section id="contact" className="wrap section section--ruled">
             <Label pt="Contato" en="Contact" />
             <div className="content contact">
               <a className="email" href={`mailto:${EMAIL}`}>
@@ -247,10 +267,14 @@ export function Page({ lang }: { lang: Lang }) {
               </a>
               <div className="social">
                 <a href={GITHUB}>
-                  <span className="fx">GitHub ↗</span>
+                  <span className="fx">
+                    GitHub <Arrow />
+                  </span>
                 </a>
                 <a href={LINKEDIN}>
-                  <span className="fx">LinkedIn ↗</span>
+                  <span className="fx">
+                    LinkedIn <Arrow />
+                  </span>
                 </a>
               </div>
             </div>
@@ -272,10 +296,10 @@ export function Page({ lang }: { lang: Lang }) {
 export function NotFound() {
   return (
     <html lang="en">
-      <Head title="Not found · bruno.rio" description="This page doesn't exist.">
+      <Head title="Not found · bruno.rio" description="This page doesn't exist." fonts={[ARCHIVO]}>
         <meta name="robots" content="noindex" />
       </Head>
-      <body>
+      <body className="not-found-page">
         <header className="wrap site-header">
           <a className="wordmark" href="/">
             bruno.rio

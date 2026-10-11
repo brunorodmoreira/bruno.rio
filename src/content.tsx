@@ -7,9 +7,13 @@ export const SITE = 'https://bruno.rio'
 export const EMAIL = 'oi@bruno.rio'
 export const GITHUB = 'https://github.com/brunorodmoreira'
 export const LINKEDIN = 'https://www.linkedin.com/in/brunormoreira/'
-export const OLLIE = 'https://ollie.shop'
-export const OPEN_PRS =
-  'https://github.com/search?q=is%3Apr+is%3Aopen+author%3Abrunorodmoreira+-user%3Abrunorodmoreira&type=pullrequests'
+export const OLLIE = 'https://www.ollie.shop/'
+// Public open PRs to other people's projects from the last 12 months, counted from the build date,
+// so the window moves forward with every deploy.
+const prsSince = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+export const OPEN_PRS = `https://github.com/search?q=${encodeURIComponent(
+  `is:pr is:open is:public author:brunorodmoreira -user:brunorodmoreira created:>=${prsSince}`,
+)}&type=pullrequests`
 
 // Leblon, Rio de Janeiro
 export const COORDINATES = '22°59′S · 43°13′W'
@@ -92,39 +96,42 @@ export const COPY = {
     ogLocale: 'en_US',
     title: 'Bruno Moreira · Software engineer and entrepreneur',
     description:
-      'Bruno Moreira is a software engineer and entrepreneur in Rio de Janeiro. He is building Ollie Shop and contributes to open source projects like Bun, Zed, OpenTelemetry and SST.',
+      'Bruno Moreira, software engineer and entrepreneur in Rio de Janeiro. Founder of Ollie Shop and contributor to Bun, Zed, OpenTelemetry and SST.',
+    ogImageAlt: "bruno.rio and Bruno Moreira's name over the black and white waves of Copacabana's sidewalk",
     sectionsLabel: 'Sections',
     languageLabel: 'Language',
     nav: { about: 'About', building: 'Building', openSource: 'Open source', contact: 'Contact' },
     hero: ["Oi, I'm", 'Bruno.'],
     tagline: 'Software engineer and entrepreneur.',
-    localTime: 'local time',
-    lead: "I like making things. Most of what I make is software, and I don't have a favorite layer of it.",
+    clockLabel: 'in Rio',
+    lead: "I go where the hard problems are, and so far they've taken me through every layer of software.",
     about: [
       <>
         Born in Paracambi, in Rio's Baixada Fluminense. Control and automation engineer from PUC-Rio, Vasco da Gama fan
         and owner of three dogs.
       </>,
-      <>In a normal week I touch the database, the API, the screen people actually use and the script that deploys all of it.</>,
       <>
-        Right now I'm building {ollieLink}, a checkout that online stores can extend with their own code. Before that I
-        spent four and a half years at VTEX. I joined as a solution architect and left as a partner. Before VTEX I was at
-        B2W, the company behind Americanas.com, where most of my work was data, from pipeline engineering to machine
-        learning modeling.
+        Right now I'm building {ollieLink}, a checkout that online stores extend with their own code. I own the product
+        and the engineering, from the Next.js runtime that partner developers plug into down to the AWS infrastructure.
       </>,
-      <>I also contribute to the open source tools I build with every day, including Bun, Zed, OpenTelemetry and SST.</>,
+      <>
+        Before Ollie I spent four and a half years at VTEX. I joined as a solution architect on its largest enterprise
+        accounts and left as a partner. Before that I spent two years at B2W, the company behind Americanas.com. Most of
+        my work there was data, from pipeline engineering to machine learning modeling.
+      </>,
+      <>I also contribute to the open source tools I build with, and I've had patches merged in Rust, Go, TypeScript and Swift.</>,
       <>Furthermore, my real specialties are traveling and drinking beer on the beach.</>,
     ],
     ollie: {
       eyebrow: 'Founder · since 2023',
-      description: 'Checkout for online stores that want full control. Stores extend it with their own code.',
+      description: 'Checkout for online stores that want full control.',
       stats: [
         { value: 'R$1B+', label: 'transacted' },
         { value: '5', label: 'countries' },
       ],
     },
     upstreamIntro: 'Merged contributions to projects I build with.',
-    upstreamMore: ['And ', 'many others still open ↗'],
+    upstreamMore: ['And ', 'many others still open'],
     madeIn: 'Made in Rio de Janeiro',
   },
   pt: {
@@ -133,39 +140,43 @@ export const COPY = {
     ogLocale: 'pt_BR',
     title: 'Bruno Moreira · Engenheiro de software e empreendedor',
     description:
-      'Bruno Moreira é engenheiro de software e empreendedor no Rio de Janeiro. Está construindo a Ollie Shop e contribui com projetos open source como Bun, Zed, OpenTelemetry e SST.',
+      'Bruno Moreira, engenheiro de software e empreendedor no Rio de Janeiro. Founder da Ollie Shop e contribuidor de Bun, Zed, OpenTelemetry e SST.',
+    ogImageAlt: 'bruno.rio e o nome de Bruno Moreira sobre as ondas pretas e brancas do calçadão de Copacabana',
     sectionsLabel: 'Seções',
     languageLabel: 'Idioma',
     nav: { about: 'Sobre', building: 'Construindo', openSource: 'Open source', contact: 'Contato' },
     hero: ['Oi, sou', 'Bruno.'],
     tagline: 'Engenheiro de software e empreendedor.',
-    localTime: 'horário local',
-    lead: 'Gosto de criar coisas. Quase tudo o que eu crio é software, e não tenho uma camada favorita.',
+    clockLabel: 'no Rio',
+    lead: 'Vou atrás dos problemas difíceis, e até hoje eles me levaram por todas as camadas do software.',
     about: [
       <>
         Nascido em Paracambi, na Baixada Fluminense. Engenheiro de controle e automação pela PUC-Rio, torcedor do Vasco
         e dono de três cachorros.
       </>,
-      <>Numa semana normal eu mexo no banco de dados, na API, na tela que as pessoas usam de verdade e no script que coloca tudo no ar.</>,
       <>
-        Hoje estou construindo a {ollieLink}, um checkout que lojas online podem estender com o próprio código. Antes
-        disso, passei quatro anos e meio na VTEX. Entrei como arquiteto de soluções e saí como sócio. Antes da VTEX,
-        estive na B2W, a empresa por trás da Americanas.com, onde trabalhei principalmente com dados, da engenharia de
-        pipelines à modelagem de machine learning.
+        Hoje estou construindo a {ollieLink}, um checkout que lojas online estendem com o próprio código. Cuido do produto
+        e da engenharia, do runtime em Next.js, onde desenvolvedores parceiros plugam suas extensões, até a
+        infraestrutura na AWS.
       </>,
-      <>Também contribuo com as ferramentas open source que uso todo dia, como Bun, Zed, OpenTelemetry e SST.</>,
+      <>
+        Antes da Ollie, passei quatro anos e meio na VTEX. Entrei como arquiteto de soluções nas maiores contas
+        enterprise e saí como sócio. Antes disso, passei dois anos na B2W, a empresa por trás da Americanas.com. Lá, a
+        maior parte do meu trabalho era com dados, da engenharia de pipelines à modelagem de machine learning.
+      </>,
+      <>Também contribuo com as ferramentas open source que uso no trabalho, e já tive patches aceitos em Rust, Go, TypeScript e Swift.</>,
       <>Além disso, minha especialidade mesmo é viajar e tomar cerveja na praia.</>,
     ],
     ollie: {
-      eyebrow: 'Minha empresa · desde 2023',
-      description: 'Checkout para lojas online que querem controle total. Cada loja estende com o próprio código.',
+      eyebrow: 'Founder · desde 2023',
+      description: 'Checkout para lojas online que querem controle total.',
       stats: [
         { value: 'R$ 1 bi+', label: 'transacionados' },
         { value: '5', label: 'países' },
       ],
     },
     upstreamIntro: 'Contribuições aceitas em projetos que uso no dia a dia.',
-    upstreamMore: ['E ', 'muitas outras ainda abertas ↗'],
+    upstreamMore: ['E ', 'muitas outras ainda abertas'],
     madeIn: 'Feito no Rio de Janeiro',
   },
 } satisfies Record<Lang, unknown>

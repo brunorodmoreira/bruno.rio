@@ -6,7 +6,7 @@ Personal site of Bruno Moreira. A single page in English (`/`) and Portuguese (`
 
 - **JSX + TypeScript** for the pages, rendered to static HTML at build time with React's `renderToStaticMarkup`. React only runs during the build; visitors get plain HTML and under 1KB of JavaScript.
 - **Bun** runs the build and the type check (`bun check`, Bun 1.4.3 or newer). Bun has no built-in static generation yet, so `build.tsx` renders the pages ([Bun's SSR guide](https://bun.com/docs/guides/ecosystem/ssr-react)) and hands them to Bun's [standalone HTML build](https://bun.com/docs/bundler/standalone-html), which inlines each page's CSS, JS and images into one file.
-- **Cloudflare Workers static assets** serves `dist/`. There is no Worker script.
+- **Cloudflare Workers static assets** serves `dist/`. A small Worker (`worker.ts`) runs only for `/`, to pick the language.
 
 ## Commands
 
@@ -25,19 +25,19 @@ bun run deploy     # build + wrangler deploy
 | `src/content.tsx` | All copy in both languages, links, and the open source list |
 | `src/Page.tsx` | Page and 404 templates |
 | `src/styles.css` | Styles, animations and the link hover effect |
-| `src/client.ts` | Clock and language preference |
-| `src/redirect.ts` | Sends Portuguese browsers from `/` to `/pt/`, inlined into `<head>` |
-| `src/images/` | Photo, Ollie logo, favicon and the wave underline, inlined into the pages |
-| `public/` | Copied to `dist/` as-is: share image, Apple touch icon, `robots.txt`, `sitemap.xml`, `_headers` |
+| `src/client.ts` | The Rio clock |
+| `src/images/` | Photo, Ollie logo and the wave underline, inlined into the pages |
+| `public/` | Copied to `dist/` as-is: favicon, share image, Apple touch icon, `robots.txt`, `sitemap.xml`, `_headers` |
+| `worker.ts` | Language redirect for `/` |
 | `build.tsx` | Writes `dist/index.html`, `dist/pt/index.html` and `dist/404.html` |
 
-In `Page.tsx`, a path starting with `./` points at a file in `src/` that gets inlined. A path starting with `/` points at a file in `public/`.
+In `Page.tsx`, a path starting with `./` points at a file in `src/` that gets inlined. Files in `public/` are linked by full URL (`https://bruno.rio/...`), because Bun's build would otherwise try to inline them.
 
 `bun run dev` rebuilds when anything in `src/` changes. It doesn't watch `public/`, so restart it after changing a file there.
 
 ## Language
 
-`/` is English and `/pt/` is Portuguese, linked with `hreflang`. On `/`, a small inline script sends visitors to `/pt/` when their browser language is Portuguese, unless they picked a language with the EN/PT switch. The server never redirects, so crawlers see both pages.
+`/` is English and `/pt/` is Portuguese, linked with `hreflang`. For requests to `/`, `worker.ts` reads the browser's `Accept-Language` and redirects Portuguese visitors to `/pt/` before any HTML is sent. The EN/PT switch links to `/?lang=en` and `/?lang=pt`; the Worker saves the choice in a `lang` cookie, which then wins over the browser language. Crawlers usually send English or no language, so they stay on `/` and find `/pt/` through `hreflang`.
 
 ## Redirects and headers
 

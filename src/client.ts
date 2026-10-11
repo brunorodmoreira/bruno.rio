@@ -12,14 +12,12 @@ if (clock) {
     clock.hidden = false
   }
   tick()
-  setInterval(tick, 30_000)
-}
-
-// Remember an explicit language choice so / stops redirecting by browser language.
-for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-set-lang]')) {
-  link.addEventListener('click', () => {
-    try {
-      localStorage.setItem('bruno.rio:lang', link.dataset.setLang ?? 'en')
-    } catch {}
-  })
+  // Tick on the minute so the clock never lags behind.
+  setTimeout(
+    () => {
+      tick()
+      setInterval(tick, 60_000)
+    },
+    60_000 - (Date.now() % 60_000),
+  )
 }

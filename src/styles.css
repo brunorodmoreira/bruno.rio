@@ -115,9 +115,26 @@ code {
   margin-left: -2px;
 }
 
-.lang[aria-current='true'] {
+.lang[aria-current='page'] {
   background: var(--ink);
   color: var(--paper);
+}
+
+@media (max-width: 560px) {
+  .header-end {
+    display: contents;
+  }
+
+  .lang-switch {
+    order: 1;
+  }
+
+  .nav {
+    order: 2;
+    flex-basis: 100%;
+    gap: 0 18px;
+    font-size: 15px;
+  }
 }
 
 /* Hero */
@@ -145,6 +162,12 @@ code {
 
 .hero h1 span + span {
   animation-delay: 0.14s;
+}
+
+@media (max-width: 560px) {
+  .hero h1 {
+    font-size: 18vw;
+  }
 }
 
 .hero-meta {
@@ -211,7 +234,7 @@ code {
 }
 
 .section--ruled {
-  border-top: 3px solid var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) center top / calc(100% - 2 * var(--gutter)) 3px no-repeat;
 }
 
 .label {
@@ -238,7 +261,7 @@ code {
 
 /* About */
 
-#sobre {
+#about {
   row-gap: 32px;
 }
 
@@ -487,6 +510,16 @@ code {
 
 /* 404 */
 
+.not-found-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.not-found-page main {
+  flex: 1;
+}
+
 .not-found {
   display: flex;
   flex-direction: column;
@@ -578,6 +611,12 @@ a:focus-visible .fx::after {
   animation: wave-flow 1.2s linear infinite;
 }
 
+.arrow {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+}
+
 .nudge {
   display: inline-block;
   transition: transform 0.2s ease;
@@ -616,6 +655,13 @@ a:focus-visible .fx::after {
 @keyframes wave-flow {
   to {
     background-position: -16px 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .fx {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
   }
 }
 

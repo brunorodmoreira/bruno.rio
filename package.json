@@ -7,7 +7,7 @@
     "watch": "bun --watch build.tsx",
     "serve": "wrangler dev",
     "check": "bun check",
-    "build": "bun check && rm -rf dist && bun build.tsx",
+    "build": "bun check && mkdir -p dist && rm -rf dist/* && bun build.tsx",
     "deploy": "bun run build && wrangler deploy"
   },
   "devDependencies": {

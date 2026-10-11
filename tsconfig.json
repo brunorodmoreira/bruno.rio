@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["src", "build.tsx"]
+  "include": ["src", "build.tsx", "worker.ts"]
 }
