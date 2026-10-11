@@ -538,7 +538,7 @@ code {
 .fx::after {
   bottom: -5px;
   height: 6px;
-  background: url('/images/wave-underline.svg') repeat-x 0 0 / 16px 6px;
+  background: url('./images/wave-underline.svg') repeat-x 0 0 / 16px 6px;
   clip-path: inset(0 100% 0 0);
 }
 

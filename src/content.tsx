@@ -1,4 +1,5 @@
-import type { Child } from 'hono/jsx'
+import type { ReactNode } from 'react'
+
 export type Lang = 'en' | 'pt'
 export const LANGS: Lang[] = ['en', 'pt']
 
@@ -17,7 +18,7 @@ type PullRequest = {
   project: string
   url: string
   month: string // YYYY-MM
-  summary: Record<Lang, Child>
+  summary: Record<Lang, ReactNode>
 }
 
 export const PULL_REQUESTS: PullRequest[] = [
@@ -80,7 +81,7 @@ export function formatMonth(month: string, lang: Lang) {
 
 const ollieLink = (
   <a href={OLLIE}>
-    <span class="fx">Ollie Shop</span>
+    <span className="fx">Ollie Shop</span>
   </a>
 )
 
@@ -100,18 +101,19 @@ export const COPY = {
     localTime: 'local time',
     lead: "I like making things. Most of what I make is software, and I don't have a favorite layer of it.",
     about: [
+      <>
+        Born in Paracambi, in Rio's Baixada Fluminense. Control and automation engineer from PUC-Rio, Vasco da Gama fan
+        and owner of three dogs.
+      </>,
       <>In a normal week I touch the database, the API, the screen people actually use and the script that deploys all of it.</>,
       <>
         Right now I'm building {ollieLink}, a checkout that online stores can extend with their own code. Before that I
-        spent four and a half years at VTEX. I joined as an engineer and left as Solution Architect Head and a partner.
-        Before VTEX I was at B2W, the company behind Americanas.com. I started on the dynamic pricing team as a data
-        scientist and grew into software engineering and tech lead roles. I studied mechatronic engineering at PUC-Rio.
+        spent four and a half years at VTEX. I joined as a solution architect and left as a partner. Before VTEX I was at
+        B2W, the company behind Americanas.com, where most of my work was data, from pipeline engineering to machine
+        learning modeling.
       </>,
       <>I also contribute to the open source tools I build with every day, including Bun, Zed, OpenTelemetry and SST.</>,
-      <>
-        Owner of three dogs and a Vasco da Gama fan. My real specialties are traveling and drinking beer on the beach.
-        Software engineering is just a hobby.
-      </>,
+      <>Furthermore, my real specialties are traveling and drinking beer on the beach.</>,
     ],
     ollie: {
       eyebrow: 'Founder · since 2023',
@@ -140,19 +142,19 @@ export const COPY = {
     localTime: 'horário local',
     lead: 'Gosto de criar coisas. Quase tudo o que eu crio é software, e não tenho uma camada favorita.',
     about: [
+      <>
+        Nascido em Paracambi, na Baixada Fluminense. Engenheiro de controle e automação pela PUC-Rio, torcedor do Vasco
+        e dono de três cachorros.
+      </>,
       <>Numa semana normal eu mexo no banco de dados, na API, na tela que as pessoas usam de verdade e no script que coloca tudo no ar.</>,
       <>
         Hoje estou construindo a {ollieLink}, um checkout que lojas online podem estender com o próprio código. Antes
-        disso, passei quatro anos e meio na VTEX. Comecei na engenharia, cheguei a Solution Architect Head e entrei para
-        a sociedade. Antes da VTEX, estive na B2W, a empresa por trás da Americanas.com, onde fui de cientista de dados
-        no time de precificação dinâmica a engenharia de software e tech lead. Estudei engenharia mecatrônica na
-        PUC-Rio.
+        disso, passei quatro anos e meio na VTEX. Entrei como arquiteto de soluções e saí como sócio. Antes da VTEX,
+        estive na B2W, a empresa por trás da Americanas.com, onde trabalhei principalmente com dados, da engenharia de
+        pipelines à modelagem de machine learning.
       </>,
       <>Também contribuo com as ferramentas open source que uso todo dia, como Bun, Zed, OpenTelemetry e SST.</>,
-      <>
-        Dono de três cachorros e vascaíno. Minha especialidade mesmo é viajar e tomar cerveja na praia. Engenharia de
-        software é só um hobby.
-      </>,
+      <>Além disso, minha especialidade mesmo é viajar e tomar cerveja na praia.</>,
     ],
     ollie: {
       eyebrow: 'Minha empresa · desde 2023',
