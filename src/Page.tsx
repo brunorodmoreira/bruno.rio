@@ -13,19 +13,9 @@ import {
   type Lang,
 } from './content'
 
-const ARCHIVO = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap'
-
-// Inter only renders the Ollie card, so ask Google Fonts for just the characters it shows.
-function interFor(lang: Lang) {
-  const { eyebrow, description, stats } = COPY[lang].ollie
-  const text = [eyebrow, eyebrow.toUpperCase(), description, 'ollie.shop', ...stats.flatMap((s) => [s.value, s.label])]
-  const glyphs = [...new Set(text.join(''))].sort().join('')
-  return `https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500..700&text=${encodeURIComponent(glyphs)}&display=swap`
-}
-
 // Paths starting with ./ are relative to src/. Bun's standalone HTML build inlines
 // those files into the page (see build.tsx). Files in public/ are linked by full URL.
-function Head(props: { title: string; description: string; fonts: string[]; children?: ReactNode }) {
+function Head(props: { title: string; description: string; children?: ReactNode }) {
   return (
     <head>
       <meta charSet="utf-8" />
@@ -35,11 +25,6 @@ function Head(props: { title: string; description: string; fonts: string[]; chil
       <meta name="theme-color" content="#fafaf8" />
       <link rel="icon" href={`${SITE}/favicon.svg`} type="image/svg+xml" />
       {/* iOS fetches /apple-touch-icon.png (in public/) from the site root on its own. */}
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      {props.fonts.map((href) => (
-        <link rel="stylesheet" href={href} key={href} />
-      ))}
       {props.children}
       <link rel="stylesheet" href="./styles.css" />
     </head>
@@ -87,7 +72,7 @@ export function Page({ lang }: { lang: Lang }) {
 
   return (
     <html lang={c.htmlLang}>
-      <Head title={c.title} description={c.description} fonts={[ARCHIVO, interFor(lang)]}>
+      <Head title={c.title} description={c.description}>
         <link rel="canonical" href={SITE + c.path} />
         <link rel="alternate" hrefLang="en" href={SITE + COPY.en.path} />
         <link rel="alternate" hrefLang="pt-BR" href={SITE + COPY.pt.path} />
@@ -296,7 +281,7 @@ export function Page({ lang }: { lang: Lang }) {
 export function NotFound() {
   return (
     <html lang="en">
-      <Head title="Not found · bruno.rio" description="This page doesn't exist." fonts={[ARCHIVO]}>
+      <Head title="Not found · bruno.rio" description="This page doesn't exist.">
         <meta name="robots" content="noindex" />
       </Head>
       <body className="not-found-page">

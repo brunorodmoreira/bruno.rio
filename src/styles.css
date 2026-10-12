@@ -1,3 +1,22 @@
+/* Self-hosted, so the first paint doesn't wait on another origin. Both are variable fonts
+   subset to Latin-1 and common punctuation, which covers English and Portuguese. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('/fonts/archivo.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/inter.woff2') format('woff2');
+}
+
 :root {
   --paper: #fafaf8;
   --ink: #0e0e0e;

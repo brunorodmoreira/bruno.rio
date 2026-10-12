@@ -19,6 +19,12 @@ const dist = join(import.meta.dir, 'dist')
 // (https://bun.com/docs/bundler/standalone-html). React never reaches the browser.
 const html = (page: ReactElement) => `<!doctype html>${renderToStaticMarkup(page)}`
 
+// The fonts in public/fonts/ are served from the page's own origin, so the first paint never
+// waits on another server. Bun would try to inline them, so the CSS marks them external and
+// the preload for the heading font goes in after the build. Inter isn't preloaded: it only
+// renders the Ollie card, further down the page.
+const PRELOAD = '<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>'
+
 // Each page is an in-memory file in src/, so its ./ paths resolve against src/.
 const pages = new Map<string, { out: string; html: string }>()
 for (const lang of LANGS) {
@@ -32,11 +38,13 @@ const { outputs } = await Bun.build({
   compile: true,
   target: 'browser',
   minify: true,
+  external: ['/fonts/*'],
 })
 
 await cp(join(import.meta.dir, 'public'), dist, { recursive: true })
 for (const output of outputs) {
-  await Bun.write(join(dist, pages.get(basename(output.path))!.out), output)
+  const page = (await output.text()).replace('</title>', `</title>${PRELOAD}`)
+  await Bun.write(join(dist, pages.get(basename(output.path))!.out), page)
 }
 
 console.log(`Built dist/ in ${Math.round(performance.now() - started)}ms`)
