@@ -19,10 +19,9 @@ const dist = join(import.meta.dir, 'dist')
 // (https://bun.com/docs/bundler/standalone-html). React never reaches the browser.
 const html = (page: ReactElement) => `<!doctype html>${renderToStaticMarkup(page)}`
 
-// The fonts in public/fonts/ are served from the page's own origin, so the first paint never
-// waits on another server. Bun would try to inline them, so the CSS marks them external and
-// the preload for the heading font goes in after the build. Inter isn't preloaded: it only
-// renders the Ollie card, further down the page.
+// The font in public/fonts/ is served from the page's own origin, so the first paint never
+// waits on another server. Bun would try to inline it, so the CSS marks it external and
+// the preload goes in after the build.
 const PRELOAD = '<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>'
 
 // Each page is an in-memory file in src/, so its ./ paths resolve against src/.

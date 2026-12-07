@@ -26,15 +26,15 @@ bun run deploy     # build + wrangler deploy
 | `src/Page.tsx` | Page and 404 templates |
 | `src/styles.css` | Styles, animations and the link hover effect |
 | `src/client.ts` | The Rio clock |
-| `src/images/` | Photo, Ollie logo and the wave underline, inlined into the pages |
+| `src/images/` | Photo and the wave underline, inlined into the pages |
 | `public/` | Copied to `dist/` as-is: favicon, share image, Apple touch icon, `robots.txt`, `sitemap.xml`, `_headers` |
-| `public/fonts/` | Archivo and Inter, self-hosted (see below) |
+| `public/fonts/` | Archivo, self-hosted (see below) |
 | `worker.ts` | Language redirect for `/` |
 | `build.tsx` | Writes `dist/index.html`, `dist/pt/index.html` and `dist/404.html` |
 
 In `Page.tsx`, a path starting with `./` points at a file in `src/` that gets inlined. Files in `public/` are linked by full URL (`https://bruno.rio/...`), because Bun's build would otherwise try to inline them.
 
-The fonts are the exception: they're linked as `/fonts/...` so they load from the page's own origin, and `build.tsx` marks them external so Bun leaves them alone. Both are the Google Fonts variable files (Latin), subset with [fonttools](https://github.com/fonttools/fonttools) to Latin-1 plus common punctuation, with the weight range trimmed to what the CSS uses (Archivo 400–900, Inter 500–700). If the copy needs a character outside Latin-1, re-subset them.
+The font is the exception: it's linked as `/fonts/...` so it loads from the page's own origin, and `build.tsx` marks it external so Bun leaves it alone. It's the Google Fonts variable file (Latin), subset with [fonttools](https://github.com/fonttools/fonttools) to Latin-1 plus common punctuation, with the weight range trimmed to what the CSS uses (Archivo 400–900). If the copy needs a character outside Latin-1, re-subset it.
 
 `bun run dev` rebuilds when anything in `src/` changes. It doesn't watch `public/`, so restart it after changing a file there.
 

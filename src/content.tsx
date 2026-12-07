@@ -18,6 +18,45 @@ export const OPEN_PRS = `https://github.com/search?q=${encodeURIComponent(
 // Leblon, Rio de Janeiro
 export const COORDINATES = '22°59′S · 43°13′W'
 
+type Project = {
+  name: string
+  repo: string // owner/name on GitHub, shown as the link
+  language: string
+  description: Record<Lang, ReactNode>
+}
+
+// Open source projects Bruno created, listed after Ollie Shop in Building, newest first.
+export const PROJECTS: Project[] = [
+  {
+    name: 'discovery',
+    repo: 'ollie-shop/discovery',
+    language: 'Rust',
+    description: {
+      en: (
+        <>
+          Open source harness for experience discovery. It reads a store's analytics, browses it like real shoppers
+          and returns hypotheses to test, sized in conversions per month.
+        </>
+      ),
+      pt: (
+        <>
+          Harness open source de experience discovery. Lê o analytics da loja, navega como clientes reais e traz
+          hipóteses para testar, com o impacto estimado em conversões por mês.
+        </>
+      ),
+    },
+  },
+  {
+    name: 'cam',
+    repo: 'brunorodmoreira/cam',
+    language: 'Rust',
+    description: {
+      en: <>Picks the Claude Code account for each folder, the way <code>.nvmrc</code> picks the Node version.</>,
+      pt: <>Escolhe a conta do Claude Code de cada pasta, como o <code>.nvmrc</code> faz com a versão do Node.</>,
+    },
+  },
+]
+
 type PullRequest = {
   project: string
   url: string
@@ -119,16 +158,15 @@ export const COPY = {
         accounts and left as a partner. Before that I spent two years at B2W, the company behind Americanas.com. Most of
         my work there was data, from pipeline engineering to machine learning modeling.
       </>,
-      <>I also contribute to the open source tools I build with, and I've had patches merged in Rust, Go, TypeScript and Swift.</>,
+      <>
+        I also create open source tools and contribute to the ones I build with. I've had patches merged in Rust, Go,
+        TypeScript and Swift.
+      </>,
       <>Furthermore, my real specialties are traveling and drinking beer on the beach.</>,
     ],
     ollie: {
-      eyebrow: 'Founder · since 2023',
-      description: 'Checkout for online stores that want full control.',
-      stats: [
-        { value: 'R$1B+', label: 'transacted' },
-        { value: '5', label: 'countries' },
-      ],
+      context: 'Founder · since 2023',
+      description: 'Checkout for online stores that want full control. More than R$1 billion transacted, live in 5 countries.',
     },
     upstreamIntro: 'Merged contributions to projects I build with.',
     upstreamMore: ['And ', 'many others still open'],
@@ -164,16 +202,15 @@ export const COPY = {
         enterprise e saí como sócio. Antes disso, passei dois anos na B2W, a empresa por trás da Americanas.com. Lá, a
         maior parte do meu trabalho era com dados, da engenharia de pipelines à modelagem de machine learning.
       </>,
-      <>Também contribuo com as ferramentas open source que uso no trabalho, e já tive patches aceitos em Rust, Go, TypeScript e Swift.</>,
+      <>
+        Também crio ferramentas open source e contribuo com as que uso no trabalho. Já tive patches aceitos em Rust, Go,
+        TypeScript e Swift.
+      </>,
       <>Além disso, minha especialidade mesmo é viajar e tomar cerveja na praia.</>,
     ],
     ollie: {
-      eyebrow: 'Founder · desde 2023',
-      description: 'Checkout para lojas online que querem controle total.',
-      stats: [
-        { value: 'R$ 1 bi+', label: 'transacionados' },
-        { value: '5', label: 'países' },
-      ],
+      context: 'Founder · desde 2023',
+      description: 'Checkout para lojas online que querem controle total. Mais de R$ 1 bilhão transacionado, em 5 países.',
     },
     upstreamIntro: 'Contribuições aceitas em projetos que uso no dia a dia.',
     upstreamMore: ['E ', 'muitas outras ainda abertas'],

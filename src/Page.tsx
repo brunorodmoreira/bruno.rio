@@ -7,6 +7,7 @@ import {
   LINKEDIN,
   OLLIE,
   OPEN_PRS,
+  PROJECTS,
   PULL_REQUESTS,
   SITE,
   formatMonth,
@@ -31,7 +32,7 @@ function Head(props: { title: string; description: string; children?: ReactNode 
   )
 }
 
-/** The ↗ glyph isn't in Archivo or Inter, so it's drawn instead, and hidden from screen readers. */
+/** The ↗ glyph isn't in Archivo, so it's drawn instead, and hidden from screen readers. */
 function Arrow() {
   return (
     <svg className="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
@@ -55,6 +56,35 @@ function WaveBand(props: { id: string; short?: boolean }) {
         </svg>
       </div>
     </div>
+  )
+}
+
+/** One thing in Building: Ollie Shop, then the open source tools Bruno created, all in one layout. */
+function Work(props: {
+  name: string
+  href: string
+  description: ReactNode
+  context: string
+  link: string
+}) {
+  return (
+    <a className="work" href={props.href}>
+      <span className="work__name">
+        <span className="fx fx--quiet">{props.name}</span>
+      </span>
+      <span className="work__body">
+        <span className="work__description">{props.description}</span>
+        <span className="work__meta">
+          {props.context} ·{' '}
+          <span className="work__link">
+            {props.link}{' '}
+            <span className="nudge">
+              <Arrow />
+            </span>
+          </span>
+        </span>
+      </span>
+    </a>
   )
 }
 
@@ -176,38 +206,28 @@ export function Page({ lang }: { lang: Lang }) {
           <section id="building" className="wrap section section--ruled">
             <Label pt="Construindo" en="Building" />
             <div className="content">
-              <a className="card" href={OLLIE}>
-                <div className="card__main">
-                  <div className="card__head">
-                    <img
-                      className="card__logo"
-                      src="./images/ollie-logo.svg"
-                      alt="Ollie Shop"
-                      width="120"
-                      height="57"
-                      loading="lazy"
+              <ul className="works">
+                <li>
+                  <Work
+                    name="Ollie Shop"
+                    href={OLLIE}
+                    description={c.ollie.description}
+                    context={c.ollie.context}
+                    link="ollie.shop"
+                  />
+                </li>
+                {PROJECTS.map((project) => (
+                  <li key={project.repo}>
+                    <Work
+                      name={project.name}
+                      href={`https://github.com/${project.repo}`}
+                      description={project.description[lang]}
+                      context={project.language}
+                      link={project.repo}
                     />
-                    <span className="card__eyebrow">{c.ollie.eyebrow}</span>
-                  </div>
-                  <div className="card__body">
-                    <p className="card__description">{c.ollie.description}</p>
-                    <span className="card__link">
-                      ollie.shop{' '}
-                      <span className="nudge">
-                        <Arrow />
-                      </span>
-                    </span>
-                  </div>
-                </div>
-                <div className="stats">
-                  {c.ollie.stats.map((stat) => (
-                    <div className="stat" key={stat.label}>
-                      <span className="stat__value">{stat.value}</span>
-                      <span className="stat__label">{stat.label}</span>
-                    </div>
-                  ))}
-                </div>
-              </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
 
